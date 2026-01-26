@@ -1,0 +1,55 @@
+{
+  "name": "@shinzonetwork/viewbundle",
+  "version": "1.0.0",
+  "description": "Go-compatible view bundler for ShinzoHub (bundle/unbundle register(bytes) payloads).",
+  "main": "dist/index.cjs",
+  "scripts": {
+    "build": "tsup src/index.ts src/node.ts src/browser.ts --format esm,cjs --dts",
+    "dev": "tsup src/index.ts src/node.ts src/browser.ts --format esm,cjs --dts --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shinzonetwork/viewbundle.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/shinzonetwork/viewbundle/issues"
+  },
+  "homepage": "https://github.com/shinzonetwork/viewbundle#readme",
+  "devDependencies": {
+    "@types/node": "^25.0.10",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  },
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js",
+      "require": "./dist/node.cjs"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js",
+      "require": "./dist/browser.cjs"
+    }
+  },
+  "private": true,
+  "dependencies": {
+    "@dweb-browser/zstd-wasm": "^1.2.1",
+    "zstd-napi": "^0.0.12"
+  }
+}
