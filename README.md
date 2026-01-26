@@ -159,4 +159,4 @@ Because base64 adds ~33% overhead, the raw wire cap is set to **384 KiB** by def
 
 ## License
 
-ISC
+MIT
