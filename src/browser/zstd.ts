@@ -1,10 +1,8 @@
 import * as zstd from "@dweb-browser/zstd-wasm";
 
 const DEFAULT_LEVEL = 7;
-const DEFAULT_WASM_URL = new URL(
-  "../../assets/zstd_wasm_bg.wasm",
-  import.meta.url
-).toString();
+const DEFAULT_WASM_URL =
+  "https://storage.googleapis.com/shinzo-vc-wasm-bucket/zstd_wasm_bg.wasm";
 
 export type ZstdImpl = {
   compress(raw: Uint8Array): Promise<Uint8Array>;
@@ -19,14 +17,15 @@ export function makeBrowserZstd(): ZstdImpl {
 
     ready = (async () => {
       const res = await fetch(DEFAULT_WASM_URL);
+
       if (!res.ok) throw new Error(`viewbundle: load zstd wasm failed: ${res.status}`);
-      const wasmBytes = new Uint8Array(await res.arrayBuffer());
+      const wasmModule = await res.arrayBuffer();
 
       const anyZ = zstd as any;
       if (typeof anyZ.initSync !== "function") {
         throw new Error("viewbundle: zstd initSync missing at runtime");
       }
-      anyZ.initSync(wasmBytes);
+      anyZ.initSync({ module: wasmModule });
     })();
 
     return ready;
