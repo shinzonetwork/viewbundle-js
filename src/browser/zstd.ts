@@ -4,6 +4,8 @@ const DEFAULT_LEVEL = 7;
 const DEFAULT_WASM_URL =
   "https://storage.googleapis.com/shinzo-vc-wasm-bucket/zstd_wasm_bg.wasm";
 
+// const DEFAULT_WASM_URL = new URL("../assets/zstd_wasm_bg.wasm", import.meta.url).toString();
+
 export type ZstdImpl = {
   compress(raw: Uint8Array): Promise<Uint8Array>;
   decompress(comp: Uint8Array): Promise<Uint8Array>;

@@ -48,7 +48,10 @@
       "require": "./dist/browser.cjs"
     }
   },
-  "private": true,
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "@dweb-browser/zstd-wasm": "^1.2.1",
     "zstd-napi": "^0.0.12"
